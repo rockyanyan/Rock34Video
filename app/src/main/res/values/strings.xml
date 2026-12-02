@@ -132,6 +132,24 @@
     <string name="path_private">App private folder (recommended)</string>
     <string name="path_public">Public Movies/Rule34</string>
     <string name="path_failed">Cannot write to this folder</string>
+
+    <!-- Player controls / 播放器控制 -->
+    <string name="action_fullscreen">Fullscreen</string>
+    <string name="action_exit_fullscreen">Exit fullscreen</string>
+    <string name="action_rotate">Rotate screen</string>
+    <string name="action_mute">Mute</string>
+    <string name="action_unmute">Unmute</string>
+    <string name="player_volume">Volume</string>
+    <string name="player_open_browser">Open original page in browser</string>
+
+    <!-- Update / GitHub / 更新 -->
+    <string name="settings_check_update">Check for updates</string>
+    <string name="settings_github">GitHub repository</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_latest">You are on the latest version</string>
+    <string name="update_available">New version %1$s available</string>
+    <string name="update_download">Download</string>
+    <string name="update_check_failed">Update check failed, please try again later</string>
 </resources>
 
 

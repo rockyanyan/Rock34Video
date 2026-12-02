@@ -11,8 +11,100 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:resize_mode="fit"
-        app:show_buffering="never"
+        app:show_buffering="when_playing"
         app:use_controller="true" />
+
+    <!-- 顶部工具条：返回 / 标题 / 横竖屏 / 浏览器打开 -->
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="@drawable/bg_player_top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="18dp">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_ctrl"
+            android:contentDescription="@string/nav_about"
+            android:padding="10dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/white"
+            android:textSize="14sp" />
+
+        <ImageButton
+            android:id="@+id/btn_rotate"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_ctrl"
+            android:contentDescription="@string/action_rotate"
+            android:padding="10dp"
+            android:src="@drawable/ic_screen_rotation"
+            app:tint="@color/white" />
+
+        <ImageButton
+            android:id="@+id/btn_browser"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_ctrl"
+            android:contentDescription="@string/player_open_browser"
+            android:padding="10dp"
+            android:src="@drawable/ic_more"
+            app:tint="@color/white" />
+    </LinearLayout>
+
+    <!-- 音量控制条：静音键 + 音量滑杆 -->
+    <LinearLayout
+        android:id="@+id/volume_bar"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="54dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_ctrl_pad"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
+
+        <ImageButton
+            android:id="@+id/btn_mute"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/action_mute"
+            android:padding="6dp"
+            android:src="@drawable/ic_volume_up"
+            app:tint="@color/white" />
+
+        <SeekBar
+            android:id="@+id/seek_volume"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="100"
+            android:progressTint="@color/white"
+            android:thumbTint="@color/white" />
+    </LinearLayout>
 
     <ProgressBar
         android:id="@+id/progress"

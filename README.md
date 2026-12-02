@@ -6,7 +6,7 @@
 
 **An unofficial Android client for rule34video.com — bilingual / 双语**
 
-[![APK](https://img.shields.io/badge/APK-v1.0.3-2ea44f?style=for-the-badge&logo=android)](https://github.com/rockyanyan/Rock34Video/releases/latest)
+[![APK](https://img.shields.io/badge/APK-v1.0.4-2ea44f?style=for-the-badge&logo=android)](https://github.com/rockyanyan/Rock34Video/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Android%207%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://www.android.com/)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge&logo=apache)](LICENSE)
@@ -34,12 +34,13 @@ Android technologies — no WebView wrapper.
 ### Download / 下载
 
 - Latest release: [Releases](https://github.com/rockyanyan/Rock34Video/releases/latest)
-- Direct APK: [Rock34Video-1.0.3.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.3/Rock34Video-1.0.3.apk) (~8 MB)
+- Direct APK: [Rock34Video-1.0.4.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.4/Rock34Video-1.0.4.apk) (~8 MB)
 - Requires Android 7.0 (API 24) or newer. Enable "Install unknown apps" on first install.
   The APK is signed with a debug certificate for sideloading/testing purposes.
-- **v1.0.3 (recommended)**: new modern launcher icon (gradient tile + play triangle + "34"
-  badge), renamed to **Rock34Video**. The package id stays `com.rule34.video`, so this is a
-  direct in-place update — favourites, history and downloads are preserved. Installs over v1.0.2.
+- **v1.0.4 (recommended)**: embedded in-page player with a fullscreen button, landscape/portrait
+  switch, volume control & mute, full play/pause/seek/fast-forward controls, "open in browser",
+  plus in-app update check and GitHub link in Settings. The package id stays `com.rule34.video`,
+  so this is a direct in-place update — favourites, history and downloads are preserved. Installs over v1.0.3.
 
 ### Features
 
@@ -51,11 +52,11 @@ Android technologies — no WebView wrapper.
 | 👤 Artists | Browse artists and their works |
 | 🏷 Tags | Trending tag cloud + tag-based video lists |
 | 🔍 Search | Keyword search with sorting and pagination |
-| 🎬 Detail | Title, cover, views/rating/duration, description, uploader, clickable categories & tags, related videos |
-| ▶️ Player | Built-in ExoPlayer (Media3), 360p/480p/720p switching, fullscreen |
+| 🎬 Detail | Title, cover, views/rating/duration, description, uploader, clickable categories & tags, related videos, **embedded in-page playback** |
+| ▶️ Player | Built-in ExoPlayer (Media3), 360p/480p/720p switching, **in-page + fullscreen**, **landscape/portrait toggle**, **volume slider & mute**, play/pause/seek/fast-forward, **open original page in browser** |
 | ⬇️ Downloads | Foreground service queue, resumable HTTP Range downloads, pause/resume/cancel, notification progress |
 | ❤️ Favorites & History | Local persistence, long-press to remove |
-| ⚙️ Settings | Site domain, pinned IP, default quality, Wi-Fi-only downloads, download folder |
+| ⚙️ Settings | Site domain, pinned IP, default quality, Wi-Fi-only downloads, download folder, **check for updates & GitHub link** |
 
 ### Screenshots
 
@@ -169,9 +170,9 @@ UI 与功能结构参考了 [nsnans/Han1meViewer1](https://github.com/nsnans/Han
 ### 下载
 
 - 最新版本：[Releases](https://github.com/rockyanyan/Rock34Video/releases/latest)
-- 直接下载：[Rock34Video-1.0.3.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.3/Rock34Video-1.0.3.apk)（约 8 MB）
+- 直接下载：[Rock34Video-1.0.4.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.4/Rock34Video-1.0.4.apk)（约 8 MB）
 - 需要 Android 7.0（API 24）及以上；首次安装请允许「安装未知应用」。APK 使用 debug 证书签名，仅供侧载测试。
-- **推荐 v1.0.3**：换用全新现代应用图标（渐变方块 + 播放三角 + "34" 角标），应用已更名为 **Rock34Video**。包名仍是 `com.rule34.video`，属于原地更新，收藏、历史、下载记录都会保留，可直接覆盖安装 v1.0.2。
+- **推荐 v1.0.4**：详情页内嵌播放 + 全屏按钮 + 横竖屏切换 + 音量调节/静音 + 完整播放控制 + 跳转浏览器播放，设置页新增检查更新与 GitHub 链接。包名仍是 `com.rule34.video`，属于原地更新，收藏、历史、下载记录都会保留，可直接覆盖安装 v1.0.3。
 
 ### 功能
 
@@ -183,11 +184,11 @@ UI 与功能结构参考了 [nsnans/Han1meViewer1](https://github.com/nsnans/Han
 | 👤 作者 | 浏览作者及其作品 |
 | 🏷 标签 | 热门标签云，标签内视频列表 |
 | 🔍 搜索 | 关键词搜索，支持排序与分页 |
-| 🎬 详情 | 标题、封面、播放量/评分/时长、简介、上传者、可点击的分类与标签、相关视频 |
-| ▶️ 播放 | 内置 ExoPlayer（Media3），360p/480p/720p 切换、全屏 |
+| 🎬 详情 | 标题、封面、播放量/评分/时长、简介、上传者、可点击的分类与标签、相关视频、**页内内嵌播放** |
+| ▶️ 播放 | 内置 ExoPlayer（Media3），360p/480p/720p 切换、**页内 + 全屏**、**横竖屏切换**、**音量滑杆 + 静音**、播放/暂停/拖动进度/快进快退、**浏览器打开原网页** |
 | ⬇️ 下载 | 前台服务队列、HTTP Range 断点续传、暂停/恢复/取消、通知栏进度 |
 | ❤️ 收藏与历史 | 本地持久化，长按移除 |
-| ⚙️ 设置 | 站点域名、固定 IP、默认清晰度、仅 WiFi 下载、下载目录 |
+| ⚙️ 设置 | 站点域名、固定 IP、默认清晰度、仅 WiFi 下载、下载目录、**检查更新与 GitHub 链接** |
 
 ### 界面预览
 

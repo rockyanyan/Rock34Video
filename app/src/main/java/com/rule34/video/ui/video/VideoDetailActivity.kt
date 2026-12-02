@@ -8,6 +8,9 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.media3.common.MediaItem
+import androidx.media3.common.Player
+import androidx.media3.exoplayer.ExoPlayer
 import coil.load
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -37,6 +40,8 @@ class VideoDetailActivity : AppCompatActivity() {
     private lateinit var relatedAdapter: SmallVideoAdapter
     private var detail: VideoDetail? = null
     private var url: String = ""
+    private var embedPlayer: ExoPlayer? = null
+    private var currentVideoUrl: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,8 +60,9 @@ class VideoDetailActivity : AppCompatActivity() {
             LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         binding.rvRelated.adapter = relatedAdapter
 
-        binding.btnPlay.setOnClickListener { play() }
-        binding.ivCover.setOnClickListener { play() }
+        binding.btnPlay.setOnClickListener { embedOrFullscreen() }
+        binding.ivCover.setOnClickListener { embedOrFullscreen() }
+        binding.btnFullscreenEmbed.setOnClickListener { openFullscreen() }
         binding.btnFavorite.setOnClickListener { toggleFavorite() }
         binding.btnDownload.setOnClickListener { chooseQuality() }
         binding.btnShare.setOnClickListener { share() }
@@ -137,14 +143,71 @@ class VideoDetailActivity : AppCompatActivity() {
         startActivity(VideoListActivity.intent(this, title, kind, key))
     }
 
-    private fun play() {
+    /** 点击封面/播放键：若已有内嵌播放器则控制播放暂停；否则在页内开始播放。 */
+    private fun embedOrFullscreen() {
+        if (embedPlayer != null) {
+            if (embedPlayer!!.isPlaying) embedPlayer!!.pause() else embedPlayer!!.play()
+            return
+        }
         val d = detail ?: return
         val quality = pick(d, Settings.quality)
         if (quality == null) {
             Toast.makeText(this, R.string.no_video_source, Toast.LENGTH_SHORT).show()
             return
         }
-        startActivity(PlayerActivity.intent(this, d.title, quality.url, d.previewMp4, d.cover))
+        currentVideoUrl = quality.url
+        startEmbedded(quality.url)
+    }
+
+    /** 在详情页内嵌播放，不跳转全屏。 */
+    private fun startEmbedded(videoUrl: String) {
+        val exo = com.rule34.video.ui.player.PlayerFactory.build(this, videoUrl)
+        embedPlayer = exo
+        binding.playerView.player = exo
+        binding.playerView.visibility = View.VISIBLE
+        binding.ivCover.visibility = View.GONE
+        binding.coverScrim.visibility = View.GONE
+        binding.btnPlay.visibility = View.GONE
+        binding.btnFullscreenEmbed.visibility = View.VISIBLE
+        exo.addListener(object : Player.Listener {
+            override fun onRenderedFirstFrame() {
+                binding.tvDuration.visibility = View.GONE
+            }
+        })
+        exo.prepare()
+        exo.playWhenReady = true
+    }
+
+    /** 用当前清晰度打开全屏播放器。 */
+    private fun openFullscreen() {
+        val d = detail ?: return
+        if (currentVideoUrl.isEmpty()) {
+            val quality = pick(d, Settings.quality) ?: return
+            currentVideoUrl = quality.url
+        }
+        // 保存内嵌播放进度，全屏接续
+        val pos = embedPlayer?.currentPosition ?: 0L
+        embedPlayer?.pause()
+        startActivity(
+            PlayerActivity.intent(this, d.title, currentVideoUrl, d.url.ifEmpty { url })
+                .putExtra(EXTRA_START_POSITION, pos)
+        )
+    }
+
+    private fun releaseEmbedded() {
+        binding.playerView.player = null
+        embedPlayer?.release()
+        embedPlayer = null
+    }
+
+    override fun onPause() {
+        super.onPause()
+        embedPlayer?.pause()
+    }
+
+    override fun onDestroy() {
+        releaseEmbedded()
+        super.onDestroy()
     }
 
     private fun pick(d: VideoDetail, preferred: String): com.rule34.video.data.model.VideoQuality? {
@@ -246,6 +309,7 @@ class VideoDetailActivity : AppCompatActivity() {
 
     companion object {
         private const val EXTRA_URL = "url"
+        const val EXTRA_START_POSITION = "start_position"
 
         fun intent(context: Context, url: String): Intent =
             Intent(context, VideoDetailActivity::class.java).putExtra(EXTRA_URL, url)

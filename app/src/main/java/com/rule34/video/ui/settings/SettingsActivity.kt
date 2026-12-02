@@ -1,15 +1,24 @@
 package com.rule34.video.ui.settings
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.rule34.video.BuildConfig
 import com.rule34.video.R
 import com.rule34.video.data.Settings
+import com.rule34.video.data.net.Http
 import com.rule34.video.databinding.ActivitySettingsBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import okhttp3.Request
+import org.json.JSONObject
 import java.io.File
 
 /** 设置页：站点地址 / 固定 IP / 清晰度 / 下载目录 / 仅 Wi-Fi。 */
@@ -41,6 +50,8 @@ class SettingsActivity : AppCompatActivity() {
         showPath()
 
         binding.btnPath.setOnClickListener { chooseDir() }
+        binding.btnGithub.setOnClickListener { openUrl(GITHUB_URL) }
+        binding.btnCheckUpdate.setOnClickListener { checkUpdate() }
 
         binding.btnReset.setOnClickListener {
             Settings.reset()
@@ -65,6 +76,69 @@ class SettingsActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show()
             finish()
         }
+    }
+
+    private fun openUrl(url: String) {
+        runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+            .onFailure { Toast.makeText(this, R.string.open_url_failed, Toast.LENGTH_SHORT).show() }
+    }
+
+    /** 查询 GitHub 最新 release，比对 versionName。 */
+    private fun checkUpdate() {
+        val dlg = MaterialAlertDialogBuilder(this)
+            .setMessage(R.string.update_checking)
+            .setCancelable(false)
+            .show()
+        lifecycleScope.launch {
+            val latest = withContext(Dispatchers.IO) { fetchLatestRelease() }
+            dlg.dismiss()
+            if (latest == null) {
+                Toast.makeText(this@SettingsActivity, R.string.update_check_failed, Toast.LENGTH_LONG).show()
+                return@launch
+            }
+            val (tag, htmlUrl) = latest
+            if (!isNewer(tag)) {
+                Toast.makeText(this@SettingsActivity, R.string.update_latest, Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            MaterialAlertDialogBuilder(this@SettingsActivity)
+                .setTitle(R.string.settings_check_update)
+                .setMessage(getString(R.string.update_available, tag))
+                .setPositiveButton(R.string.update_download) { _, _ -> openUrl(htmlUrl) }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+    }
+
+    /** @return Pair(tag_name, html_url) of the newest non-draft release. */
+    private fun fetchLatestRelease(): Pair<String, String>? = runCatching {
+        val req = Request.Builder()
+            .url("https://api.github.com/repos/rockyanyan/Rock34Video/releases/latest")
+            .header("Accept", "application/vnd.github+json")
+            .header("User-Agent", Http.USER_AGENT)
+            .build()
+        Http.client.newCall(req).execute().use { resp ->
+            if (!resp.isSuccessful) return null
+            val body = resp.body?.string().orEmpty()
+            val json = JSONObject(body)
+            val tag = json.optString("tag_name", "")
+            val html = json.optString("html_url", GITHUB_URL + "/releases")
+            if (tag.isEmpty()) null else tag to html
+        }
+    }.getOrNull()
+
+    /** 比较 tag（如 v1.0.3）与当前 versionName（如 1.0.3）。 */
+    private fun isNewer(tag: String): Boolean {
+        val parse = { s: String -> s.trim().trimStart('v', 'V').split('.').mapNotNull { it.toIntOrNull() } }
+        val a = parse(tag)
+        val b = parse(BuildConfig.VERSION_NAME)
+        for (i in 0 until maxOf(a.size, b.size)) {
+            val av = a.getOrNull(i) ?: 0
+            val bv = b.getOrNull(i) ?: 0
+            if (av > bv) return true
+            if (av < bv) return false
+        }
+        return false
     }
 
     private fun privateDir(): File = File(
@@ -96,5 +170,9 @@ class SettingsActivity : AppCompatActivity() {
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
+    }
+
+    companion object {
+        const val GITHUB_URL = "https://github.com/rockyanyan/Rock34Video"
     }
 }
