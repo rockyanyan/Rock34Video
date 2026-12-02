@@ -6,7 +6,7 @@
 
 **An unofficial Android client for rule34video.com — bilingual / 双语**
 
-[![APK](https://img.shields.io/badge/APK-v1.0.2-2ea44f?style=for-the-badge&logo=android)](https://github.com/rockyanyan/Rock34Video/releases/latest)
+[![APK](https://img.shields.io/badge/APK-v1.0.3-2ea44f?style=for-the-badge&logo=android)](https://github.com/rockyanyan/Rock34Video/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Android%207%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://www.android.com/)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge&logo=apache)](LICENSE)
@@ -34,12 +34,12 @@ Android technologies — no WebView wrapper.
 ### Download / 下载
 
 - Latest release: [Releases](https://github.com/rockyanyan/Rock34Video/releases/latest)
-- Direct APK: [Rock34Video-1.0.2.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.2/Rock34Video-1.0.2.apk) (~8 MB)
+- Direct APK: [Rock34Video-1.0.3.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.3/Rock34Video-1.0.3.apk) (~8 MB)
 - Requires Android 7.0 (API 24) or newer. Enable "Install unknown apps" on first install.
   The APK is signed with a debug certificate for sideloading/testing purposes.
-- **v1.0.2 (recommended)**: renamed to **Rock34Video** (the app keeps the same package id
-  `com.rule34.video`, so this is a direct in-place update — your favourites, history and
-  downloads are preserved). It has a higher versionCode and can be installed over v1.0.1.
+- **v1.0.3 (recommended)**: new modern launcher icon (gradient tile + play triangle + "34"
+  badge), renamed to **Rock34Video**. The package id stays `com.rule34.video`, so this is a
+  direct in-place update — favourites, history and downloads are preserved. Installs over v1.0.2.
 
 ### Features
 
@@ -169,9 +169,9 @@ UI 与功能结构参考了 [nsnans/Han1meViewer1](https://github.com/nsnans/Han
 ### 下载
 
 - 最新版本：[Releases](https://github.com/rockyanyan/Rock34Video/releases/latest)
-- 直接下载：[Rock34Video-1.0.2.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.2/Rock34Video-1.0.2.apk)（约 8 MB）
+- 直接下载：[Rock34Video-1.0.3.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.3/Rock34Video-1.0.3.apk)（约 8 MB）
 - 需要 Android 7.0（API 24）及以上；首次安装请允许「安装未知应用」。APK 使用 debug 证书签名，仅供侧载测试。
-- **推荐 v1.0.2**：应用更名为 **Rock34Video**（包名仍是 `com.rule34.video`，属于原地更新，收藏、历史、下载记录都会保留）。versionCode 更高，可直接覆盖安装 v1.0.1。
+- **推荐 v1.0.3**：换用全新现代应用图标（渐变方块 + 播放三角 + "34" 角标），应用已更名为 **Rock34Video**。包名仍是 `com.rule34.video`，属于原地更新，收藏、历史、下载记录都会保留，可直接覆盖安装 v1.0.2。
 
 ### 功能
 
