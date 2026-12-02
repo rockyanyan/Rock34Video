@@ -159,9 +159,18 @@
                         android:layout_width="0dp"
                         android:layout_height="42dp"
                         android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:maxLines="1"
+                        android:minWidth="0dp"
+                        android:paddingStart="6dp"
+                        android:paddingEnd="6dp"
                         android:text="@string/action_favorite"
+                        android:textSize="12sp"
                         app:icon="@drawable/ic_favorite"
-                        app:iconSize="18dp" />
+                        app:iconPadding="4dp"
+                        app:iconSize="16dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_download"
@@ -170,9 +179,18 @@
                         android:layout_height="42dp"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:maxLines="1"
+                        android:minWidth="0dp"
+                        android:paddingStart="6dp"
+                        android:paddingEnd="6dp"
                         android:text="@string/action_download"
+                        android:textSize="12sp"
                         app:icon="@drawable/ic_download"
-                        app:iconSize="18dp" />
+                        app:iconPadding="4dp"
+                        app:iconSize="16dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_share"
@@ -181,9 +199,18 @@
                         android:layout_height="42dp"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:maxLines="1"
+                        android:minWidth="0dp"
+                        android:paddingStart="6dp"
+                        android:paddingEnd="6dp"
                         android:text="@string/action_share"
+                        android:textSize="12sp"
                         app:icon="@drawable/ic_share"
-                        app:iconSize="18dp" />
+                        app:iconPadding="4dp"
+                        app:iconSize="16dp" />
                 </LinearLayout>
 
                 <TextView

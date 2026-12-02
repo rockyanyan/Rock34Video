@@ -8,7 +8,6 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.android.material.chip.Chip
 import com.rule34.video.R
 import com.rule34.video.data.Repository
 import com.rule34.video.data.model.HomeData
@@ -16,6 +15,7 @@ import com.rule34.video.databinding.FragmentHomeBinding
 import com.rule34.video.ui.adapter.RoundAdapter
 import com.rule34.video.ui.adapter.RoundItem
 import com.rule34.video.ui.adapter.VideoAdapter
+import com.rule34.video.ui.common.ChipStyle
 import com.rule34.video.ui.common.VideoListActivity
 import com.rule34.video.ui.common.VideoListFragment
 import com.rule34.video.ui.video.VideoDetailActivity
@@ -106,16 +106,12 @@ class HomeFragment : Fragment() {
     private fun bind(home: HomeData) {
         binding.chipTrending.removeAllViews()
         home.trending.take(12).forEach { tag ->
-            val chip = Chip(requireContext()).apply {
-                text = tag.name
-                isCheckable = false
-                setOnClickListener {
-                    startActivity(
-                        VideoListActivity.intent(
-                            requireContext(), tag.name, VideoListFragment.KIND_TAG, tag.url
-                        )
+            val chip = ChipStyle.simple(requireContext(), tag.name) {
+                startActivity(
+                    VideoListActivity.intent(
+                        requireContext(), tag.name, VideoListFragment.KIND_TAG, tag.url
                     )
-                }
+                )
             }
             binding.chipTrending.addView(chip)
         }

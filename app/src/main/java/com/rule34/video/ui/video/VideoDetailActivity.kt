@@ -23,6 +23,7 @@ import com.rule34.video.data.store.FavoriteStore
 import com.rule34.video.data.store.HistoryStore
 import com.rule34.video.databinding.ActivityVideoDetailBinding
 import com.rule34.video.ui.adapter.SmallVideoAdapter
+import com.rule34.video.ui.common.ChipStyle
 import com.rule34.video.ui.common.VideoListActivity
 import com.rule34.video.ui.common.VideoListFragment
 import com.rule34.video.ui.player.PlayerActivity
@@ -66,20 +67,26 @@ class VideoDetailActivity : AppCompatActivity() {
 
     private fun load() {
         lifecycleScope.launch {
-            runCatching { Repository.detail(url) }
-                .onSuccess { d ->
-                    detail = d
-                    bind(d)
-                    HistoryStore.add(d.toCard())
-                }
-                .onFailure {
-                    Toast.makeText(this@VideoDetailActivity, R.string.error_network, Toast.LENGTH_LONG)
-                        .show()
-                }
+            // 站点边缘节点会随机掐断 TLS 连接，Fetcher/Http 层已经重试，
+            // 这里再兜底 2 次，避免详情页整页空白。
+            var d: VideoDetail? = null
+            for (attempt in 0 until 3) {
+                d = runCatching { Repository.detail(url) }.getOrNull()
+                if (d != null) break
+                if (attempt < 2) kotlinx.coroutines.delay(800L * (attempt + 1))
+            }
+            if (d != null) {
+                detail = d
+                bind(d!!)
+                HistoryStore.add(d!!.toCard())
+            } else {
+                Toast.makeText(this@VideoDetailActivity, R.string.error_network, Toast.LENGTH_LONG)
+                    .show()
+            }
             binding.progress.visibility = View.GONE
             binding.refresh.isRefreshing = false
-        }
-        lifecycleScope.launch {
+            // 站点的边缘节点会对并发请求做限流，详情和相关视频必须串行拉取，
+            // 否则经常出现"相关视频加载成功、详情却被掐断"的情况。
             runCatching { Repository.related(url) }
                 .onSuccess { list -> relatedAdapter.submitList(list) }
         }
@@ -124,11 +131,7 @@ class VideoDetailActivity : AppCompatActivity() {
     }
 
     private fun makeChip(text: String, onClick: () -> Unit): Chip =
-        Chip(this).apply {
-            this.text = text
-            isCheckable = false
-            setOnClickListener { onClick() }
-        }
+        ChipStyle.simple(this, text, onClick)
 
     private fun openList(title: String, kind: String, key: String) {
         startActivity(VideoListActivity.intent(this, title, kind, key))

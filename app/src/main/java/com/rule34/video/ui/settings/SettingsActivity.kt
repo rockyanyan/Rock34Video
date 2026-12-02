@@ -29,9 +29,9 @@ class SettingsActivity : AppCompatActivity() {
         binding.etHostIp.setText(Settings.hostIp)
 
         val qualities = listOf("360", "480", "720")
+        // 系统默认的 spinner item 用主题深色字，在暗色卡片上几乎看不见，这里用自带配色的布局
         binding.spQuality.adapter = ArrayAdapter(
-            this, android.R.layout.simple_spinner_dropdown_item,
-            qualities.map { "${it}p" }
+            this, R.layout.item_spinner, qualities.map { "${it}p" }
         )
         binding.spQuality.setSelection(qualities.indexOf(Settings.quality).coerceAtLeast(0))
 

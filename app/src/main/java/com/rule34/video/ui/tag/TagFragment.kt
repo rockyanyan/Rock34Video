@@ -7,10 +7,10 @@ import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.chip.Chip
 import com.rule34.video.R
 import com.rule34.video.data.Repository
 import com.rule34.video.databinding.FragmentTagBinding
+import com.rule34.video.ui.common.ChipStyle
 import com.rule34.video.ui.common.VideoListActivity
 import com.rule34.video.ui.common.VideoListFragment
 import kotlinx.coroutines.launch
@@ -76,16 +76,12 @@ class TagFragment : Fragment() {
     private fun bindTags(tags: List<Pair<String, String>>) {
         binding.chipTags.removeAllViews()
         tags.distinctBy { it.second }.forEach { (name, url) ->
-            val chip = Chip(requireContext()).apply {
-                text = name
-                isCheckable = false
-                setOnClickListener {
-                    startActivity(
-                        VideoListActivity.intent(
-                            requireContext(), name, VideoListFragment.KIND_TAG, url
-                        )
+            val chip = ChipStyle.simple(requireContext(), name) {
+                startActivity(
+                    VideoListActivity.intent(
+                        requireContext(), name, VideoListFragment.KIND_TAG, url
                     )
-                }
+                )
             }
             binding.chipTags.addView(chip)
         }

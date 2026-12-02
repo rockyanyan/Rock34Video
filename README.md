@@ -1,148 +1,258 @@
+<div align="center">
+
 # rockRule34V
 
-一个非官方的 [rule34video.com](https://rule34video.com/) 第三方 Android 客户端，UI 与功能结构参考了
-[nsnans/Han1meViewer1](https://github.com/nsnans/Han1meViewer1)（Han1meViewer）的设计。
+<img src="docs/screenshots/01_home.png" width="220" alt="App preview"/>
 
-> **仅限个人学习与研究使用。** 本项目不托管、不分发任何内容，所有视频与图片均由第三方站点提供。
-> 请遵守你所在地区的法律法规，并遵守目标站点的服务条款。作者不对任何使用后果负责。
+**An unofficial Android client for rule34video.com — bilingual / 双语**
+
+[![APK](https://img.shields.io/badge/APK-v1.0.0-2ea44f?style=for-the-badge&logo=android)](https://github.com/rockyanyan/rockRule34V/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Android%207%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://www.android.com/)
+[![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge&logo=apache)](LICENSE)
+
+English · [简体中文](#简体中文)
+
+> ⚠️ **For personal learning & research only.** This app does not host or distribute any content;
+> all media is served by the third-party site rule34video.com. Comply with local laws and the
+> site's terms of service. The author assumes no liability for any use.
+>
+> ⚠️ **仅限个人学习与研究使用。** 本项目不托管、不分发任何内容，所有媒体均由第三方站点
+> rule34video.com 提供。请遵守当地法律法规及站点服务条款，作者不承担任何使用后果。
+
+</div>
 
 ---
 
-## 功能
+## English
+
+A clean, fast, feature-rich third-party Android client for
+[rule34video.com](https://rule34video.com/). Its UI and feature structure are inspired by
+[nsnans/Han1meViewer1](https://github.com/nsnans/Han1meViewer1). Built entirely with native
+Android technologies — no WebView wrapper.
+
+### Download / 下载
+
+- Latest release: [Releases](https://github.com/rockyanyan/rockRule34V/releases/latest)
+- Direct APK: [rockRule34V-1.0.0.apk](https://github.com/rockyanyan/rockRule34V/releases/download/v1.0.0/rockRule34V-1.0.0.apk) (~8 MB)
+- Requires Android 7.0 (API 24) or newer. Enable "Install unknown apps" on first install.
+  The APK is signed with a debug certificate for sideloading/testing purposes.
+
+### Features
+
+| Module | Details |
+| --- | --- |
+| 🏠 Home | Trending searches, top categories, top artists, latest uploads |
+| 🆕 Latest | Sort by date / views / rating / duration / random, infinite scroll |
+| 🗂 Categories | Full category grid with per-category video lists and sorting |
+| 👤 Artists | Browse artists and their works |
+| 🏷 Tags | Trending tag cloud + tag-based video lists |
+| 🔍 Search | Keyword search with sorting and pagination |
+| 🎬 Detail | Title, cover, views/rating/duration, description, uploader, clickable categories & tags, related videos |
+| ▶️ Player | Built-in ExoPlayer (Media3), 360p/480p/720p switching, fullscreen |
+| ⬇️ Downloads | Foreground service queue, resumable HTTP Range downloads, pause/resume/cancel, notification progress |
+| ❤️ Favorites & History | Local persistence, long-press to remove |
+| ⚙️ Settings | Site domain, pinned IP, default quality, Wi-Fi-only downloads, download folder |
+
+### Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/01_home.png" width="24%" alt="Home"/>
+  <img src="docs/screenshots/02_latest.png" width="24%" alt="Latest"/>
+  <img src="docs/screenshots/03_detail.png" width="24%" alt="Detail"/>
+  <img src="docs/screenshots/05_settings.png" width="24%" alt="Settings"/>
+</p>
+<p align="center"><i>Home · Latest · Video detail · Settings</i></p>
+
+<p align="center">
+  <img src="docs/screenshots/06_downloads.png" width="24%" alt="Downloads"/>
+</p>
+<p align="center"><i>Download manager — completed / running / paused tasks</i></p>
+
+> The screenshots above are real renders produced by Robolectric (`ScreenshotTest`), running the
+> actual activities, network requests and parsers. Cover images are pixelated for privacy.
+
+### Network access (important)
+
+`rule34video.com` sits behind DDoS-Guard and its DNS can be poisoned in some regions. The app
+provides two access paths:
+
+1. **Default** — resolve `https://rule34video.com` with the system DNS (TLS certificate is
+   verified normally).
+2. **Pinned IP** — set a domain and a working IP in **Settings → Site**; a custom `Dns` forces
+   that hostname to the given IP while keeping SNI and certificate validation intact.
+
+```
+Domain: rule34video.com
+IP    : 190.115.31.243
+```
+
+IPs change over time — if the app cannot connect, look up the current A record and update it in
+Settings (no rebuild needed). The site's edge nodes also throttle bursts of image requests; the
+network layer uses a retry interceptor and a low-concurrency image dispatcher to cope. A few
+covers may still show a placeholder — pull to refresh.
+
+### Tech stack
+
+- Kotlin 2.0.21 / AGP 8.11.2 / Gradle 8.13 / JDK 21
+- View layer: ViewBinding + Fragment + Material 3 + NavigationView drawer
+- Network: OkHttp 4.12 with custom DNS + retry interceptor
+- Parsing: Jsoup 1.18.3 (pure HTML parsing, no private API)
+- Images: Coil 2.7.0 (memory + 256 MB disk cache)
+- Playback: AndroidX Media3 ExoPlayer 1.4.1
+- Downloads: foreground service + coroutines + resumable Range requests
+- Tests: JUnit4 + Robolectric 4.14.1 (25 cases, including live network tests)
+
+### Build
+
+Requires Android SDK (compileSdk 36) and JDK 17+.
+
+```bash
+echo "sdk.dir=/path/to/Android/Sdk" > local.properties
+./gradlew :app:assembleDebug
+# output: app/build/outputs/apk/debug/app-debug.apk
+
+./gradlew :app:testDebugUnitTest
+```
+
+Test suites: `ParserTest` / `ParserLiveTest` (parsers against saved & live HTML), `UiSmokeTest`
+(activity/navigation smoke tests), `LiveIntegrationTest` (full online flow), `ScreenshotTest`
+(regenerates the screenshots above).
+
+### Project structure
+
+```
+app/src/main/java/com/rule34/video/
+├── App.kt                    # Application: init + Coil ImageLoader
+├── data/
+│   ├── Settings.kt           # Preferences (domain / IP / quality / download folder)
+│   ├── Repository.kt         # Business entry points
+│   ├── model/Models.kt       # Data models
+│   ├── net/                  # OkHttp + custom DNS + retry + fetcher
+│   ├── parser/Parser.kt      # Jsoup parsers
+│   ├── store/                # Favorites & history
+│   └── download/             # DownloadStore + DownloadService
+└── ui/
+    ├── MainActivity.kt       # Drawer navigation
+    ├── home/ videolist/ search/ category/ model/ tag/ list/
+    ├── video/ player/ download/ settings/
+    └── adapter/ common/
+```
+
+### Known limitations
+
+- Features requiring a login (comments, rating, server-side favorites, playlists, subscriptions)
+  are not implemented; favorites/history are stored locally instead.
+- `/tags/` and `/top-characters/` load their main lists via a JS endpoint that currently returns
+  404, so the Tags page shows the trending tag cloud from the homepage.
+- No parental controls — do not install on devices accessible to minors.
+
+### License
+
+[Apache License 2.0](LICENSE). UI structure and some interaction ideas are inspired by
+[nsnans/Han1meViewer1](https://github.com/nsnans/Han1meViewer1) (Apache-2.0). This is an
+independent implementation, unrelated to that project's authors.
+
+---
+
+<a name="简体中文"></a>
+
+## 简体中文
+
+一个简洁、快速、功能完整的 [rule34video.com](https://rule34video.com/) 第三方 Android 客户端，
+UI 与功能结构参考了 [nsnans/Han1meViewer1](https://github.com/nsnans/Han1meViewer1)。
+全部使用原生 Android 技术开发，并非 WebView 套壳。
+
+### 下载
+
+- 最新版本：[Releases](https://github.com/rockyanyan/rockRule34V/releases/latest)
+- 直接下载：[rockRule34V-1.0.0.apk](https://github.com/rockyanyan/rockRule34V/releases/download/v1.0.0/rockRule34V-1.0.0.apk)（约 8 MB）
+- 需要 Android 7.0（API 24）及以上；首次安装请允许「安装未知应用」。APK 使用 debug 证书签名，仅供侧载测试。
+
+### 功能
 
 | 模块 | 说明 |
 | --- | --- |
-| 首页 | 热门搜索标签、Top Categories、Top Artists、最新视频（24 条/页） |
-| 最新 | 支持按 发布时间 / 播放量 / 评分 / 时长 / 随机 排序，无限滚动分页 |
-| 分类 | 全部分类网格（36 个/页），点进去是该分类的视频列表（带排序） |
-| 作者 | 全部作者列表（48 个/页），点进去是该作者的作品列表 |
-| 标签 | 热门标签云 + 标签内视频列表 |
-| 搜索 | 关键词搜索，支持排序与分页 |
-| 详情 | 标题、封面、播放量/评分/时长、简介、上传者、分类与标签（可点击跳转）、相关视频 |
-| 播放 | ExoPlayer（Media3）内置播放器，支持 360p / 480p / 720p 切换，全屏、进度条 |
-| 下载 | 前台 Service 多任务队列、断点续传（HTTP Range）、暂停/恢复/取消、通知栏进度 |
-| 收藏 / 历史 | 本地持久化（SharedPreferences + JSON），长按可移除 |
-| 设置 | 站点域名、固定 IP、默认清晰度、仅 WiFi 下载、下载目录 |
+| 🏠 首页 | 热门搜索、热门分类、热门作者、最新视频 |
+| 🆕 最新 | 按 发布时间 / 播放量 / 评分 / 时长 / 随机 排序，无限滚动 |
+| 🗂 分类 | 全部分类网格，分类内视频列表支持排序 |
+| 👤 作者 | 浏览作者及其作品 |
+| 🏷 标签 | 热门标签云，标签内视频列表 |
+| 🔍 搜索 | 关键词搜索，支持排序与分页 |
+| 🎬 详情 | 标题、封面、播放量/评分/时长、简介、上传者、可点击的分类与标签、相关视频 |
+| ▶️ 播放 | 内置 ExoPlayer（Media3），360p/480p/720p 切换、全屏 |
+| ⬇️ 下载 | 前台服务队列、HTTP Range 断点续传、暂停/恢复/取消、通知栏进度 |
+| ❤️ 收藏与历史 | 本地持久化，长按移除 |
+| ⚙️ 设置 | 站点域名、固定 IP、默认清晰度、仅 WiFi 下载、下载目录 |
 
-## 站点访问说明（重要）
+### 界面预览
 
-`rule34video.com` 位于 DDoS-Guard 之后，且部分地区 DNS 被污染。本项目内置两条访问路径：
+<p align="center">
+  <img src="docs/screenshots/01_home.png" width="24%" alt="首页"/>
+  <img src="docs/screenshots/02_latest.png" width="24%" alt="最新"/>
+  <img src="docs/screenshots/03_detail.png" width="24%" alt="详情"/>
+  <img src="docs/screenshots/05_settings.png" width="24%" alt="设置"/>
+</p>
+<p align="center"><i>首页 · 最新 · 视频详情 · 设置</i></p>
 
-1. **默认**：直接使用系统 DNS 访问 `https://rule34video.com`（HTTPS 证书正常校验）。
-2. **固定 IP**：在「设置 → 站点」里填写域名与一个可用的 IP，
-   App 会用自定义 `Dns` 把该域名强制解析到这个 IP，同时保持 SNI 与证书校验不变。
+<p align="center">
+  <img src="docs/screenshots/06_downloads.png" width="24%" alt="下载"/>
+</p>
+<p align="center"><i>下载管理 — 已完成 / 进行中 / 已暂停</i></p>
 
-默认值：
+> 以上截图由 Robolectric（`ScreenshotTest`）真实渲染生成，运行的是真实的 Activity、网络请求与解析器；
+> 封面已做马赛克处理以保护隐私。
+
+### 站点访问说明
+
+`rule34video.com` 位于 DDoS-Guard 之后，部分地区 DNS 被污染。App 提供两条访问路径：
+
+1. **默认**：使用系统 DNS 访问 `https://rule34video.com`，HTTPS 证书正常校验。
+2. **固定 IP**：在「设置 → 站点」里填写域名与可用 IP，自定义 `Dns` 会强制把该域名解析到该 IP，
+   同时保持 SNI 与证书校验不变。
 
 ```
 域名: rule34video.com
 IP  : 190.115.31.243
 ```
 
-IP 会变化，如果打不开，请自行查询当前 A 记录后填入设置页（无需重新编译）。
+IP 会变化，若打不开请自行查询当前 A 记录并填入设置页（无需重新编译）。站点边缘节点对高频图片请求有限流，
+网络层内置重试拦截器与低并发图片加载；少数封面可能显示占位图，下拉刷新即可。
 
-另外，该站边缘节点对并发请求很敏感，连续拉取大量封面时会被随机掐断 TLS 连接
-（`SSLHandshakeException: connection closed`）。为此：
+### 技术栈
 
-- `Http.kt` 内置了 `RetryInterceptor`（3 次退避重试，覆盖 5xx / 429 / 408）；
-- Coil 的图片加载器使用独立 Dispatcher，`maxRequestsPerHost = 2`；
-- 少数封面仍可能显示占位图，下拉刷新即可。
-
-## 技术栈
-
-- Kotlin 2.0.21 / AGP 8.11.2 / Gradle 8.13 / JDK 21（编译目标 17）
+- Kotlin 2.0.21 / AGP 8.11.2 / Gradle 8.13 / JDK 21
 - 视图层：ViewBinding + Fragment + Material 3 + NavigationView 抽屉
-- 网络：OkHttp 4.12 + 自定义 DNS
-- 解析：Jsoup 1.18.3（纯 HTML 解析，无 API、无签名校验）
-- 图片：Coil 2.7.0（内存 + 256MB 磁盘缓存）
+- 网络：OkHttp 4.12 + 自定义 DNS + 重试拦截器
+- 解析：Jsoup 1.18.3（纯 HTML 解析，无私有 API）
+- 图片：Coil 2.7.0（内存 + 256 MB 磁盘缓存）
 - 播放：AndroidX Media3 ExoPlayer 1.4.1
-- 下载：前台 Service + 协程 + Range 断点续传
-- 测试：JUnit4 + Robolectric 4.14.1（19 个用例，含线上真实抓取）
+- 下载：前台服务 + 协程 + Range 断点续传
+- 测试：JUnit4 + Robolectric 4.14.1（25 个用例，含真实联网测试）
 
-## 构建
+### 构建
 
 需要 Android SDK（compileSdk 36）与 JDK 17+。
 
 ```bash
-# 1. 配置 SDK 路径
 echo "sdk.dir=/path/to/Android/Sdk" > local.properties
-
-# 2. 构建
 ./gradlew :app:assembleDebug
 # 产物：app/build/outputs/apk/debug/app-debug.apk
-```
 
-Windows 下若没有 `gradlew`，可用本地 Gradle：
-
-```powershell
-$env:JAVA_HOME="C:\path\to\jdk-21"
-$env:ANDROID_HOME="C:\path\to\Android\Sdk"
-gradle --no-daemon :app:assembleDebug
-```
-
-### 运行测试
-
-```bash
 ./gradlew :app:testDebugUnitTest
 ```
 
-- `ParserTest` / `ParserLiveTest`：用真实抓取的 HTML 样本校验解析器
-- `UiSmokeTest`：Robolectric 启动 Activity、切换 8 个导航页、校验设置保存
-- `LiveIntegrationTest`：真实联网跑通「首页 → 列表 → 详情 → 视频流」全链路
-  （需要网络；离线时自动跳过）
+测试套件：`ParserTest` / `ParserLiveTest`（解析器校验）、`UiSmokeTest`（界面冒烟）、
+`LiveIntegrationTest`（真实联网全链路）、`ScreenshotTest`（重新生成截图）。
 
-> Robolectric 首次运行会下载 `android-all-instrumented` jar（约 150~200MB）。
-> 若网络受限，可预下载后通过 `robolectric.offline=true` +
-> `robolectric.dependency.dir` 指向本地目录（见 `app/build.gradle.kts`）。
+### 已知限制
 
-## 目录结构
+- 需要登录的功能（评论、评分、在线收藏、播放列表、订阅）未实现，收藏与历史改为本地存储。
+- `/tags/` 与 `/top-characters/` 的主列表由 JS 接口加载（目前返回 404），因此「标签」页展示首页热门标签云。
+- 未做家长控制，请勿在未成年人可接触的设备上安装。
 
-```
-app/src/main/java/com/rule34/video/
-├── App.kt                      # Application：初始化 + Coil ImageLoader
-├── data/
-│   ├── Settings.kt             # SharedPreferences 配置（域名/IP/清晰度/下载目录）
-│   ├── Repository.kt           # 业务入口（home/latest/search/category/tag/model/detail）
-│   ├── model/Models.kt         # 数据模型
-│   ├── net/Http.kt             # OkHttp + 自定义 DNS + 重试拦截器
-│   ├── net/Fetcher.kt          # 带重试的 GET
-│   ├── parser/Parser.kt        # Jsoup 解析器（列表/分类/作者/详情/相关）
-│   ├── store/                  # 收藏、历史（本地 JSON 持久化）
-│   └── download/               # DownloadStore + DownloadService（前台服务）
-└── ui/
-    ├── MainActivity.kt         # 抽屉导航
-    ├── home/ videolist/ search/ category/ model/ tag/ list/
-    ├── video/VideoDetailActivity.kt
-    ├── player/PlayerActivity.kt
-    ├── download/DownloadActivity.kt
-    ├── settings/SettingsActivity.kt
-    └── adapter/ common/
-```
+### 许可证
 
-## 解析要点（给自己看的备忘）
-
-站点是 KVS 内核，所有信息都在 HTML 里：
-
-- 列表卡片：`div.item.thumb.video_1[data-video-card-id]`，链接 `a.th.js-open-popup`，
-  封面 `img.thumb`，时长 `div.time`，标题 `div.thumb_title`，
-  元信息 `div.video-card-meta__date/__views/__rating/__comments`
-- 分页：`div.pagination div.item a[data-page]`，取最大页数
-- 详情播放地址：页面内 `var flashvars = { ... }` 的
-  `video_url`(360p) / `video_alt_url`(480p) / `video_alt_url2`(720p)
-- 下载直链：`div.vp-sheet[data-sheet=download] a.tag_item_download[href*=download=true]`
-- 分类与标签：`div.vp-group` 内 `a.tag_item` 与 `a.video_meta_pill`
-
-## 已知限制
-
-- 站点需要登录的功能（评论、评分、在线收藏、播放列表、订阅）未实现，
-  收藏与历史改为纯本地存储。
-- `/tags/` 与 `/top-characters/` 的主列表由站点 JS 通过 `tag_wiki.php` 动态加载，
-  该接口目前返回 404，因此「标签」页展示的是首页的热门标签云。
-- 未做 R18 年龄确认弹窗之外的家长控制；请勿在未成年人可接触的设备上安装。
-
-## 许可证
-
-[Apache License 2.0](LICENSE)
-
-UI 结构与部分交互思路参考自 [nsnans/Han1meViewer1](https://github.com/nsnans/Han1meViewer1)（Apache-2.0），
+[Apache License 2.0](LICENSE)。UI 结构与部分交互思路参考自
+[nsnans/Han1meViewer1](https://github.com/nsnans/Han1meViewer1)（Apache-2.0）。
 本项目为独立实现，与该项目的作者无关。

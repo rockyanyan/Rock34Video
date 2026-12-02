@@ -5,6 +5,7 @@ import android.widget.LinearLayout
 import com.google.android.material.chip.Chip
 import com.rule34.video.R
 import com.rule34.video.data.SortBy
+import com.rule34.video.ui.common.ChipStyle
 
 /** 排序 Chip 组构建工具。 */
 object SortChips {
@@ -29,6 +30,7 @@ object SortChips {
                 isChecked = index == 0
                 setOnClickListener { onSort(sort) }
             }
+            ChipStyle.apply(ctx, chip)
             container.addView(chip)
         }
     }
