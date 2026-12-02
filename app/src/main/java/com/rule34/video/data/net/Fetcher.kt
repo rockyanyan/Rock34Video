@@ -7,11 +7,15 @@ import okhttp3.Request
 import java.io.IOException
 
 /**
- * 极简 HTML 抓取器。站点对 keep-alive 不友好，失败会重试。
+ * 极简 HTML 抓取器。
+ *
+ * 重试策略集中在 [Http.RetryInterceptor]（网络层），这里只做一次调用 + 少量兜底重试，
+ * 避免多层重试叠加导致请求卡几分钟才报错。站点边缘节点偶发掐断连接，Interceptor 的
+ * 快速重试通常已经足够；这里的兜底只在整条链路彻底失败时再补一次。
  */
 object Fetcher {
 
-    private const val MAX_RETRY = 3
+    private const val MAX_RETRY = 2
 
     suspend fun get(pathOrUrl: String, referer: String? = null): String =
         withContext(Dispatchers.IO) {
@@ -35,7 +39,7 @@ object Fetcher {
                 } catch (e: Exception) {
                     lastError = e
                     if (attempt < MAX_RETRY - 1) {
-                        kotlinx.coroutines.delay(400L * (attempt + 1))
+                        kotlinx.coroutines.delay(300L * (attempt + 1))
                     }
                 }
             }

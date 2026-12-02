@@ -6,7 +6,7 @@
 
 **An unofficial Android client for rule34video.com — bilingual / 双语**
 
-[![APK](https://img.shields.io/badge/APK-v1.0.4-2ea44f?style=for-the-badge&logo=android)](https://github.com/rockyanyan/Rock34Video/releases/latest)
+[![APK](https://img.shields.io/badge/APK-v1.0.5-2ea44f?style=for-the-badge&logo=android)](https://github.com/rockyanyan/Rock34Video/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Android%207%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://www.android.com/)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge&logo=apache)](LICENSE)
@@ -34,13 +34,13 @@ Android technologies — no WebView wrapper.
 ### Download / 下载
 
 - Latest release: [Releases](https://github.com/rockyanyan/Rock34Video/releases/latest)
-- Direct APK: [Rock34Video-1.0.4.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.4/Rock34Video-1.0.4.apk) (~8 MB)
+- Direct APK: [Rock34Video-1.0.5.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.5/Rock34Video-1.0.5.apk) (~8 MB)
 - Requires Android 7.0 (API 24) or newer. Enable "Install unknown apps" on first install.
   The APK is signed with a debug certificate for sideloading/testing purposes.
-- **v1.0.4 (recommended)**: embedded in-page player with a fullscreen button, landscape/portrait
-  switch, volume control & mute, full play/pause/seek/fast-forward controls, "open in browser",
-  plus in-app update check and GitHub link in Settings. The package id stays `com.rule34.video`,
-  so this is a direct in-place update — favourites, history and downloads are preserved. Installs over v1.0.3.
+- **v1.0.5 (recommended)**: fixes slow/failing search — DNS now falls back to system resolution
+  when the pinned IP is unreachable, retry layers are consolidated, and search errors show detail
+  with a Retry button. The package id stays `com.rule34.video`, so this is a direct in-place
+  update — favourites, history and downloads are preserved. Installs over v1.0.4.
 
 ### Features
 
@@ -170,9 +170,9 @@ UI 与功能结构参考了 [nsnans/Han1meViewer1](https://github.com/nsnans/Han
 ### 下载
 
 - 最新版本：[Releases](https://github.com/rockyanyan/Rock34Video/releases/latest)
-- 直接下载：[Rock34Video-1.0.4.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.4/Rock34Video-1.0.4.apk)（约 8 MB）
+- 直接下载：[Rock34Video-1.0.5.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.5/Rock34Video-1.0.5.apk)（约 8 MB）
 - 需要 Android 7.0（API 24）及以上；首次安装请允许「安装未知应用」。APK 使用 debug 证书签名，仅供侧载测试。
-- **推荐 v1.0.4**：详情页内嵌播放 + 全屏按钮 + 横竖屏切换 + 音量调节/静音 + 完整播放控制 + 跳转浏览器播放，设置页新增检查更新与 GitHub 链接。包名仍是 `com.rule34.video`，属于原地更新，收藏、历史、下载记录都会保留，可直接覆盖安装 v1.0.3。
+- **推荐 v1.0.5**：修复搜索慢/网络错误——固定 IP 失效时自动回退系统 DNS、收敛多层重试、搜索失败显示具体原因并加「重试」按钮。包名仍是 `com.rule34.video`，属于原地更新，收藏、历史、下载记录都会保留，可直接覆盖安装 v1.0.4。
 
 ### 功能
 

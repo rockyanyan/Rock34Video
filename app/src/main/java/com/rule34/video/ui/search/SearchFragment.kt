@@ -57,6 +57,7 @@ class SearchFragment : Fragment() {
         })
         binding.refresh.setOnRefreshListener { search(query) }
         binding.btnSearch.setOnClickListener { submit() }
+        binding.btnRetry.setOnClickListener { search(query) }
         binding.etSearch.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 submit()
@@ -84,6 +85,7 @@ class SearchFragment : Fragment() {
         loading = true
         binding.progress.visibility = View.VISIBLE
         binding.layoutEmpty.visibility = View.GONE
+        binding.btnRetry.visibility = View.GONE
         job = viewLifecycleOwner.lifecycleScope.launch {
             runCatching { Repository.search(q, 1, "") }
                 .onSuccess { result ->
@@ -94,10 +96,13 @@ class SearchFragment : Fragment() {
                     lastPage = result.page.last
                     binding.layoutEmpty.visibility = if (all.isEmpty()) View.VISIBLE else View.GONE
                     binding.tvEmpty.text = getString(R.string.empty)
+                    binding.btnRetry.visibility = View.GONE
                 }
-                .onFailure {
+                .onFailure { e ->
                     binding.layoutEmpty.visibility = View.VISIBLE
-                    binding.tvEmpty.text = getString(R.string.error_network)
+                    val detail = e.message?.takeIf { it.isNotBlank() } ?: e::class.simpleName.orEmpty()
+                    binding.tvEmpty.text = getString(R.string.error_network_detail, detail)
+                    binding.btnRetry.visibility = View.VISIBLE
                 }
             binding.refresh.isRefreshing = false
             binding.progress.visibility = View.GONE

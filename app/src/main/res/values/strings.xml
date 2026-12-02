@@ -21,6 +21,8 @@
     <string name="retry">Retry</string>
     <string name="empty">Nothing here</string>
     <string name="error_network">Network error, please check your connection</string>
+    <string name="error_network_detail">Network error: %1$s</string>
+    <string name="action_retry">Retry</string>
     <string name="no_more">No more content</string>
 
     <string name="sort_post_date">Newest</string>
