@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">rockRule34V</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_latest">Latest</string>
+    <string name="nav_categories">Categories</string>
+    <string name="nav_tags">Tags</string>
+    <string name="nav_models">Artists</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_history">History</string>
+    <string name="nav_favorite">Favourites</string>
+    <string name="nav_download">Downloads</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_group_browse">Browse</string>
+    <string name="nav_group_mine">Mine</string>
+    <string name="nav_group_other">Other</string>
+
+    <string name="search_hint">Search videos, tags, artists</string>
+    <string name="loading">Loading…</string>
+    <string name="retry">Retry</string>
+    <string name="empty">Nothing here</string>
+    <string name="error_network">Network error, please check your connection</string>
+    <string name="no_more">No more content</string>
+
+    <string name="sort_post_date">Newest</string>
+    <string name="sort_video_viewed">Most viewed</string>
+    <string name="sort_rating">Top rated</string>
+    <string name="sort_duration">Longest</string>
+    <string name="sort_pseudo_rand">Random</string>
+
+    <string name="section_trending">Trending searches</string>
+    <string name="section_categories">Top Categories</string>
+    <string name="section_models">Top Artists</string>
+    <string name="section_newest">Newest</string>
+
+    <string name="action_favorite">Favourite</string>
+    <string name="action_download">Download</string>
+    <string name="action_share">Share</string>
+    <string name="action_open_browser">Open in browser</string>
+    <string name="action_play">Play</string>
+    <string name="action_copy_link">Copy link</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_base_url">Site address</string>
+    <string name="settings_base_url_desc">Leave default unless the site domain changes</string>
+    <string name="settings_host_ip">Fixed IP</string>
+    <string name="settings_host_ip_desc">Direct IP used for the site domain, empty to use system DNS</string>
+    <string name="settings_quality">Preferred quality</string>
+    <string name="settings_quality_desc">Used when playing and downloading</string>
+    <string name="settings_download_path">Download folder</string>
+    <string name="settings_clear_cache">Clear image cache</string>
+    <string name="settings_about">About</string>
+    <string name="settings_reset">Restore defaults</string>
+    <string name="settings_restart_needed">Restart the app to apply</string>
+
+    <string name="download_title">Downloads</string>
+    <string name="download_started">Download started</string>
+    <string name="download_done">Download finished</string>
+    <string name="download_failed">Download failed</string>
+
+    <string name="comments">Comments</string>
+    <string name="related">Related videos</string>
+    <string name="views">views</string>
+    <string name="duration">Duration</string>
+    <string name="uploaded">Uploaded</string>
+    <string name="categories">Categories</string>
+    <string name="tags">Tags</string>
+    <string name="artist">Artist</string>
+    <string name="characters">Characters</string>
+    <string name="uploaded_by">Uploaded by</string>
+    <string name="rating">Rating</string>
+    <string name="total_videos">%1$s videos</string>
+    <string name="more">More</string>
+    <string name="desc">Description</string>
+    <string name="download_choose">Choose quality</string>
+    <string name="play_with">Play with</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_cleared">History cleared</string>
+    <string name="favorite_added">Added to favourites</string>
+    <string name="favorite_removed">Removed from favourites</string>
+    <string name="fav_empty">No favourites yet</string>
+    <string name="history_empty">No watch history yet</string>
+    <string name="downloads_empty">No downloads yet</string>
+    <string name="download_waiting">Waiting…</string>
+    <string name="download_paused">Paused</string>
+    <string name="download_cancel">Cancel</string>
+    <string name="download_retry">Retry</string>
+    <string name="download_open">Play</string>
+    <string name="download_delete">Delete</string>
+    <string name="clear_finished">Clear finished</string>
+    <string name="settings_player">Player</string>
+    <string name="settings_autoplay">Autoplay next video</string>
+    <string name="settings_wifi_only">Download over Wi-Fi only</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="about_text">Unofficial Rule34 Video client. All content is provided by the site itself; this app only displays it.</string>
+    <string name="open_url_failed">Cannot open link</string>
+    <string name="link_copied">Link copied</string>
+    <string name="no_video_source">No playable source found</string>
+    <string name="search_results_for">Results for “%1$s”</string>
+    <string name="quality_hd">HD</string>
+    <string name="sort_by">Sort by</string>
+    <string name="refresh_done">Refreshed</string>
+    <string name="pick_folder">Pick folder</string>
+    <string name="use_default_folder">Use app default folder</string>
+    <string name="tags_hint">Tap a tag to browse it, or type a keyword above to search the whole site.</string>
+    <string name="no_player">No app can play this video</string>
+    <string name="play_error">Playback error</string>
+    <string name="download_progress_fmt">%1$d%%  %2$s / %3$s</string>
+    <string name="download_size_fmt">%1$s / %2$s</string>
+    <string name="file_missing">File not found</string>
+    <string name="permission_denied">Permission denied</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="settings_site_section">Site</string>
+    <string name="settings_download_section">Downloads</string>
+    <string name="quality_360">360p</string>
+    <string name="quality_480">480p</string>
+    <string name="quality_720">720p</string>
+    <string name="saved">Saved</string>
+    <string name="path_default">App default folder</string>
+    <string name="action_favorited">Favourited</string>
+    <string name="download_pause">Pause</string>
+    <string name="download_resume">Resume</string>
+    <string name="download_open_folder">Open folder</string>
+    <string name="settings_mirror">Mirror / alternate domain</string>
+    <string name="settings_mirror_desc">If the main domain is blocked, fill in a reachable mirror; leave empty to use the default.</string>
+    <string name="nav_about">About</string>
+    <string name="download_running">Downloading…</string>
+    <string name="path_private">App private folder (recommended)</string>
+    <string name="path_public">Public Movies/Rule34</string>
+    <string name="path_failed">Cannot write to this folder</string>
+</resources>
+
+
+

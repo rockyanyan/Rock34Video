@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_home"
+            android:icon="@drawable/ic_home"
+            android:title="@string/nav_home" />
+        <item
+            android:id="@+id/nav_latest"
+            android:icon="@drawable/ic_latest"
+            android:title="@string/nav_latest" />
+        <item
+            android:id="@+id/nav_search"
+            android:icon="@drawable/ic_search"
+            android:title="@string/nav_search" />
+    </group>
+
+    <item android:title="@string/nav_group_browse">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_categories"
+                    android:icon="@drawable/ic_grid"
+                    android:title="@string/nav_categories" />
+                <item
+                    android:id="@+id/nav_models"
+                    android:icon="@drawable/ic_person"
+                    android:title="@string/nav_models" />
+                <item
+                    android:id="@+id/nav_tags"
+                    android:icon="@drawable/ic_tag"
+                    android:title="@string/nav_tags" />
+            </group>
+        </menu>
+    </item>
+
+    <item android:title="@string/nav_group_mine">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_history"
+                    android:icon="@drawable/ic_history"
+                    android:title="@string/nav_history" />
+                <item
+                    android:id="@+id/nav_favorite"
+                    android:icon="@drawable/ic_favorite"
+                    android:title="@string/nav_favorite" />
+                <item
+                    android:id="@+id/nav_download"
+                    android:icon="@drawable/ic_download"
+                    android:title="@string/nav_download" />
+            </group>
+        </menu>
+    </item>
+
+    <item android:title="@string/nav_group_other">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_settings"
+                    android:icon="@drawable/ic_settings"
+                    android:title="@string/nav_settings" />
+            </group>
+        </menu>
+    </item>
+</menu>
