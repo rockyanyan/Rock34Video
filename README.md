@@ -6,7 +6,7 @@
 
 **An unofficial Android client for rule34video.com — bilingual / 双语**
 
-[![APK](https://img.shields.io/badge/APK-v1.0.0-2ea44f?style=for-the-badge&logo=android)](https://github.com/rockyanyan/rockRule34V/releases/latest)
+[![APK](https://img.shields.io/badge/APK-v1.0.1-2ea44f?style=for-the-badge&logo=android)](https://github.com/rockyanyan/rockRule34V/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Android%207%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://www.android.com/)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge&logo=apache)](LICENSE)
@@ -34,9 +34,11 @@ Android technologies — no WebView wrapper.
 ### Download / 下载
 
 - Latest release: [Releases](https://github.com/rockyanyan/rockRule34V/releases/latest)
-- Direct APK: [rockRule34V-1.0.0.apk](https://github.com/rockyanyan/rockRule34V/releases/download/v1.0.0/rockRule34V-1.0.0.apk) (~8 MB)
+- Direct APK: [rockRule34V-1.0.1.apk](https://github.com/rockyanyan/rockRule34V/releases/download/v1.0.1/rockRule34V-1.0.1.apk) (~8 MB)
 - Requires Android 7.0 (API 24) or newer. Enable "Install unknown apps" on first install.
   The APK is signed with a debug certificate for sideloading/testing purposes.
+- **v1.0.1 (recommended)**: fixes a startup crash on some devices and improves detail-page
+  stability. It has a higher versionCode, so it can be installed directly over v1.0.0.
 
 ### Features
 
@@ -166,8 +168,9 @@ UI 与功能结构参考了 [nsnans/Han1meViewer1](https://github.com/nsnans/Han
 ### 下载
 
 - 最新版本：[Releases](https://github.com/rockyanyan/rockRule34V/releases/latest)
-- 直接下载：[rockRule34V-1.0.0.apk](https://github.com/rockyanyan/rockRule34V/releases/download/v1.0.0/rockRule34V-1.0.0.apk)（约 8 MB）
+- 直接下载：[rockRule34V-1.0.1.apk](https://github.com/rockyanyan/rockRule34V/releases/download/v1.0.1/rockRule34V-1.0.1.apk)（约 8 MB）
 - 需要 Android 7.0（API 24）及以上；首次安装请允许「安装未知应用」。APK 使用 debug 证书签名，仅供侧载测试。
+- **推荐 v1.0.1**：修复了部分设备启动即闪退的问题，并提升详情页稳定性。versionCode 更高，可直接覆盖安装 v1.0.0。
 
 ### 功能
 
