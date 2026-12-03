@@ -6,7 +6,7 @@
 
 **An unofficial Android client for rule34video.com — bilingual / 双语**
 
-[![APK](https://img.shields.io/badge/APK-v1.0.7-2ea44f?style=for-the-badge&logo=android)](https://github.com/rockyanyan/Rock34Video/releases/latest)
+[![APK](https://img.shields.io/badge/APK-v1.0.8-2ea44f?style=for-the-badge&logo=android)](https://github.com/rockyanyan/Rock34Video/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Android%207%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://www.android.com/)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge&logo=apache)](LICENSE)
@@ -27,22 +27,23 @@ English · [简体中文](#简体中文)
 ## English
 
 A clean, fast, feature-rich third-party Android client for
-[rule34video.com](https://rule34video.com/). Built entirely with native
-Android technologies — no WebView wrapper.
+[rule34video.com](https://rule34video.com/), with a drawer-navigation and immersive-banner
+layout built entirely with native Android technologies — no WebView wrapper.
 
 ### Download / 下载
 
 - Latest release: [Releases](https://github.com/rockyanyan/Rock34Video/releases/latest)
-- Direct APK: [Rock34Video-1.0.7.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.7/Rock34Video-1.0.7.apk) (~9 MB)
+- Direct APK: [Rock34Video-1.0.8.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.8/Rock34Video-1.0.8.apk) (~9 MB)
 - Requires Android 7.0 (API 24) or newer. Enable "Install unknown apps" on first install.
   The APK is signed with a debug certificate for sideloading/testing purposes.
-- **v1.0.7 (recommended)**: custom app icon and in-app branding — the launcher icon, the drawer
+- **v1.0.8 (recommended)**: refreshed launcher icon with the new supplied artwork. Built on v1.0.7's
+  custom in-app branding — the drawer
   header avatar, the Home hero banner and the Settings *About* card now use this project's own
-  artwork instead of the stock glyph. v1.0.7 also carries the earlier fixes: resilient search
+  artwork instead of the stock glyph. v1.0.8 also carries the earlier fixes: resilient search
   (DNS fallback to system resolution when the pinned IP is dead, consolidated retries, actionable
   error text with a Retry button) and smarter back navigation (Home asks before exiting, any other
   page returns Home). The package id stays `com.rule34.video`, so this is a direct in-place update
-  — favourites, history and downloads are preserved. Installs over v1.0.6.
+  — favourites, history and downloads are preserved. Installs over v1.0.7.
 
 ### Features
 
@@ -157,7 +158,9 @@ app/src/main/java/com/rule34/video/
 
 ### License
 
-[Apache License 2.0](LICENSE). This is an independent implementation.
+[Apache License 2.0](LICENSE). UI structure and some interaction ideas are inspired by
+[nsnans/Han1meViewer1](https://github.com/nsnans/Han1meViewer1) (Apache-2.0). This is an
+independent implementation, unrelated to that project's authors.
 
 ---
 
@@ -165,15 +168,15 @@ app/src/main/java/com/rule34/video/
 
 ## 简体中文
 
-一个简洁、快速、功能完整的 [rule34video.com](https://rule34video.com/) 第三方 Android 客户端。
-全部使用原生 Android 技术开发，并非 WebView 套壳。
+一个简洁、快速、功能完整的 [rule34video.com](https://rule34video.com/) 第三方 Android 客户端，
+采用抽屉导航与沉浸式头图布局，全部使用原生 Android 技术开发，并非 WebView 套壳。
 
 ### 下载
 
 - 最新版本：[Releases](https://github.com/rockyanyan/Rock34Video/releases/latest)
-- 直接下载：[Rock34Video-1.0.7.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.7/Rock34Video-1.0.7.apk)（约 9 MB）
+- 直接下载：[Rock34Video-1.0.8.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.8/Rock34Video-1.0.8.apk)（约 9 MB）
 - 需要 Android 7.0（API 24）及以上；首次安装请允许「安装未知应用」。APK 使用 debug 证书签名，仅供侧载测试。
-- **推荐 v1.0.7**：全新的应用图标与内置品牌视觉——启动器图标、抽屉顶部头像、首页横幅、设置页「关于」卡片都换成了本项目自己的美术图，不再使用系统默认图形。此外还包含之前的修复：搜索容错（固定 IP 失效时回退系统 DNS、收敛重试、失败时显示具体原因并提供「重试」按钮）与返回键优化（HOME 页弹窗确认退出，其它页面直接回到 HOME）。包名仍是 `com.rule34.video`，属于原地更新，收藏、历史、下载记录都会保留，可直接覆盖安装 v1.0.6。
+- **推荐 v1.0.8**：采用新提供的美术图更换了启动器图标。沿用 v1.0.7 的全新应用图标与内置品牌视觉——启动器图标、抽屉顶部头像、首页横幅、设置页「关于」卡片都换成了本项目自己的美术图，不再使用系统默认图形。此外还包含之前的修复：搜索容错（固定 IP 失效时回退系统 DNS、收敛重试、失败时显示具体原因并提供「重试」按钮）与返回键优化（HOME 页弹窗确认退出，其它页面直接回到 HOME）。包名仍是 `com.rule34.video`，属于原地更新，收藏、历史、下载记录都会保留，可直接覆盖安装 v1.0.7。
 
 ### 功能
 
@@ -261,4 +264,6 @@ echo "sdk.dir=/path/to/Android/Sdk" > local.properties
 
 ### 许可证
 
-[Apache License 2.0](LICENSE)。本项目为独立实现。
+[Apache License 2.0](LICENSE)。UI 结构与部分交互思路参考自
+[nsnans/Han1meViewer1](https://github.com/nsnans/Han1meViewer1)（Apache-2.0）。
+本项目为独立实现，与该项目的作者无关。
