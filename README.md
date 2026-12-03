@@ -27,8 +27,7 @@ English · [简体中文](#简体中文)
 ## English
 
 A clean, fast, feature-rich third-party Android client for
-[rule34video.com](https://rule34video.com/). Its UI and feature structure are inspired by
-[nsnans/Han1meViewer1](https://github.com/nsnans/Han1meViewer1). Built entirely with native
+[rule34video.com](https://rule34video.com/). Built entirely with native
 Android technologies — no WebView wrapper.
 
 ### Download / 下载
@@ -158,9 +157,7 @@ app/src/main/java/com/rule34/video/
 
 ### License
 
-[Apache License 2.0](LICENSE). UI structure and some interaction ideas are inspired by
-[nsnans/Han1meViewer1](https://github.com/nsnans/Han1meViewer1) (Apache-2.0). This is an
-independent implementation, unrelated to that project's authors.
+[Apache License 2.0](LICENSE). This is an independent implementation.
 
 ---
 
@@ -168,8 +165,7 @@ independent implementation, unrelated to that project's authors.
 
 ## 简体中文
 
-一个简洁、快速、功能完整的 [rule34video.com](https://rule34video.com/) 第三方 Android 客户端，
-UI 与功能结构参考了 [nsnans/Han1meViewer1](https://github.com/nsnans/Han1meViewer1)。
+一个简洁、快速、功能完整的 [rule34video.com](https://rule34video.com/) 第三方 Android 客户端。
 全部使用原生 Android 技术开发，并非 WebView 套壳。
 
 ### 下载
@@ -265,6 +261,4 @@ echo "sdk.dir=/path/to/Android/Sdk" > local.properties
 
 ### 许可证
 
-[Apache License 2.0](LICENSE)。UI 结构与部分交互思路参考自
-[nsnans/Han1meViewer1](https://github.com/nsnans/Han1meViewer1)（Apache-2.0）。
-本项目为独立实现，与该项目的作者无关。
+[Apache License 2.0](LICENSE)。本项目为独立实现。
