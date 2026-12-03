@@ -115,6 +115,44 @@ class UiSmokeTest {
     }
 
     @Test
+    fun backFromOtherPageReturnsHome() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val activity = controller.get()
+        val nav = activity.findViewById<com.google.android.material.navigation.NavigationView>(R.id.nav_view)
+        activity.onNavigationItemSelected(nav.menu.findItem(R.id.nav_latest))
+        ShadowLooper.idleMainLooper()
+        assertTrue(
+            "切换后应不在首页",
+            activity.supportFragmentManager.findFragmentById(R.id.fragment_container) !is HomeFragment
+        )
+
+        @Suppress("DEPRECATION")
+        activity.onBackPressed()
+        ShadowLooper.idleMainLooper()
+        assertTrue(
+            "非首页按返回应回到首页",
+            activity.supportFragmentManager.findFragmentById(R.id.fragment_container) is HomeFragment
+        )
+        assertTrue("回到首页不应退出应用", !activity.isFinishing)
+        controller.pause().stop().destroy()
+    }
+
+    @Test
+    fun backFromHomeShowsExitDialog() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val activity = controller.get()
+        @Suppress("DEPRECATION")
+        activity.onBackPressed()
+        ShadowLooper.idleMainLooper()
+        // MaterialAlertDialog 是 Dialog 子类，用 ShadowDialog 捕获比 ShadowAlertDialog 更可靠
+        val dialog = org.robolectric.shadows.ShadowDialog.getLatestDialog()
+        assertNotNull("首页按返回应弹出退出确认框", dialog)
+        assertTrue("未确认退出时不应关闭应用", !activity.isFinishing)
+        dialog?.dismiss()
+        controller.pause().stop().destroy()
+    }
+
+    @Test
     fun mainActivityTitleFollowsNavigation() {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         val activity = controller.get()

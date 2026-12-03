@@ -152,6 +152,11 @@
     <string name="update_available">New version %1$s available</string>
     <string name="update_download">Download</string>
     <string name="update_check_failed">Update check failed, please try again later</string>
+
+    <!-- Exit confirmation / 退出确认 -->
+    <string name="confirm_exit_title">Exit app?</string>
+    <string name="confirm_exit_message">Are you sure you want to quit Rock34Video?</string>
+    <string name="action_exit">Exit</string>
 </resources>
 
 

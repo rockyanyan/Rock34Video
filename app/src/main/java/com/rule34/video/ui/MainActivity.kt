@@ -6,6 +6,7 @@ import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import androidx.fragment.app.Fragment
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.navigation.NavigationView
 import com.rule34.video.R
 import com.rule34.video.databinding.ActivityMainBinding
@@ -26,6 +27,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     private lateinit var binding: ActivityMainBinding
 
+    /** 当前选中的导航项，用于判断返回时是否处于 HOME 页。 */
+    private var currentNavId: Int = R.id.nav_home
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -41,11 +45,14 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (savedInstanceState == null) {
             select(R.id.nav_home)
         } else {
+            currentNavId = savedInstanceState.getInt("navId", R.id.nav_home)
+            binding.navView.setCheckedItem(currentNavId)
             binding.toolbar.title = savedInstanceState.getCharSequence("title") ?: getString(R.string.app_name)
         }
     }
 
     private fun select(itemId: Int) {
+        currentNavId = itemId
         binding.navView.setCheckedItem(itemId)
         val pair: Pair<Fragment, String> = when (itemId) {
             R.id.nav_latest -> LatestFragment() to getString(R.string.nav_latest)
@@ -81,16 +88,33 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (binding.drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            binding.drawerLayout.closeDrawer(GravityCompat.START)
-        } else {
-            @Suppress("DEPRECATION")
-            super.onBackPressed()
+        when {
+            // 抽屉打开时，返回键先关闭抽屉
+            binding.drawerLayout.isDrawerOpen(GravityCompat.START) -> {
+                binding.drawerLayout.closeDrawer(GravityCompat.START)
+            }
+            // 不在 HOME 页：返回键直接回到 HOME
+            currentNavId != R.id.nav_home -> {
+                select(R.id.nav_home)
+            }
+            // 在 HOME 页：弹窗询问是否确认退出
+            else -> {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.confirm_exit_title)
+                    .setMessage(R.string.confirm_exit_message)
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.action_exit) { _, _ ->
+                        @Suppress("DEPRECATION")
+                        super.onBackPressed()
+                    }
+                    .show()
+            }
         }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putCharSequence("title", binding.toolbar.title)
+        outState.putInt("navId", currentNavId)
     }
 }

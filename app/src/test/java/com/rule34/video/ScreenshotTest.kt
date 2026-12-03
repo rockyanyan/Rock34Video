@@ -189,6 +189,19 @@ class ScreenshotTest {
         shoot(a, "01_home")
     }
 
+    /** 抽屉展开态：验证 nav_header 里的头像与品牌名排版。 */
+    @Test
+    fun drawer() {
+        val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        waitUntil("drawer") { hasItems(a.window.decorView, R.id.rv_videos) }
+        idle(10)
+        val dl = a.findViewById<androidx.drawerlayout.widget.DrawerLayout>(R.id.drawer_layout)
+        // animate=false：截图时没有真实时间轴，带动画打开会停在起始位置，抽不出抽屉。
+        dl.openDrawer(androidx.core.view.GravityCompat.START, false)
+        idle(10)
+        shoot(a, "04_drawer")
+    }
+
     @Test
     fun latest() {
         val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()

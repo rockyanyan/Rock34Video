@@ -6,7 +6,7 @@
 
 **An unofficial Android client for rule34video.com — bilingual / 双语**
 
-[![APK](https://img.shields.io/badge/APK-v1.0.5-2ea44f?style=for-the-badge&logo=android)](https://github.com/rockyanyan/Rock34Video/releases/latest)
+[![APK](https://img.shields.io/badge/APK-v1.0.7-2ea44f?style=for-the-badge&logo=android)](https://github.com/rockyanyan/Rock34Video/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Android%207%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://www.android.com/)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge&logo=apache)](LICENSE)
@@ -34,13 +34,16 @@ Android technologies — no WebView wrapper.
 ### Download / 下载
 
 - Latest release: [Releases](https://github.com/rockyanyan/Rock34Video/releases/latest)
-- Direct APK: [Rock34Video-1.0.5.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.5/Rock34Video-1.0.5.apk) (~8 MB)
+- Direct APK: [Rock34Video-1.0.7.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.7/Rock34Video-1.0.7.apk) (~9 MB)
 - Requires Android 7.0 (API 24) or newer. Enable "Install unknown apps" on first install.
   The APK is signed with a debug certificate for sideloading/testing purposes.
-- **v1.0.5 (recommended)**: fixes slow/failing search — DNS now falls back to system resolution
-  when the pinned IP is unreachable, retry layers are consolidated, and search errors show detail
-  with a Retry button. The package id stays `com.rule34.video`, so this is a direct in-place
-  update — favourites, history and downloads are preserved. Installs over v1.0.4.
+- **v1.0.7 (recommended)**: custom app icon and in-app branding — the launcher icon, the drawer
+  header avatar, the Home hero banner and the Settings *About* card now use this project's own
+  artwork instead of the stock glyph. v1.0.7 also carries the earlier fixes: resilient search
+  (DNS fallback to system resolution when the pinned IP is dead, consolidated retries, actionable
+  error text with a Retry button) and smarter back navigation (Home asks before exiting, any other
+  page returns Home). The package id stays `com.rule34.video`, so this is a direct in-place update
+  — favourites, history and downloads are preserved. Installs over v1.0.6.
 
 ### Features
 
@@ -57,6 +60,7 @@ Android technologies — no WebView wrapper.
 | ⬇️ Downloads | Foreground service queue, resumable HTTP Range downloads, pause/resume/cancel, notification progress |
 | ❤️ Favorites & History | Local persistence, long-press to remove |
 | ⚙️ Settings | Site domain, pinned IP, default quality, Wi-Fi-only downloads, download folder, **check for updates & GitHub link** |
+| 🎨 Branding | Custom launcher icon and round icon, drawer header avatar, Home hero banner, About card artwork |
 
 ### Screenshots
 
@@ -69,9 +73,10 @@ Android technologies — no WebView wrapper.
 <p align="center"><i>Home · Latest · Video detail · Settings</i></p>
 
 <p align="center">
+  <img src="docs/screenshots/04_drawer.png" width="24%" alt="Navigation drawer"/>
   <img src="docs/screenshots/06_downloads.png" width="24%" alt="Downloads"/>
 </p>
-<p align="center"><i>Download manager — completed / running / paused tasks</i></p>
+<p align="center"><i>Navigation drawer · Download manager — completed / running / paused tasks</i></p>
 
 > The screenshots above are real renders produced by Robolectric (`ScreenshotTest`), running the
 > actual activities, network requests and parsers. Cover images are pixelated for privacy.
@@ -105,7 +110,7 @@ covers may still show a placeholder — pull to refresh.
 - Images: Coil 2.7.0 (memory + 256 MB disk cache)
 - Playback: AndroidX Media3 ExoPlayer 1.4.1
 - Downloads: foreground service + coroutines + resumable Range requests
-- Tests: JUnit4 + Robolectric 4.14.1 (25 cases, including live network tests)
+- Tests: JUnit4 + Robolectric 4.14.1 (33 cases, including live network tests)
 
 ### Build
 
@@ -170,9 +175,9 @@ UI 与功能结构参考了 [nsnans/Han1meViewer1](https://github.com/nsnans/Han
 ### 下载
 
 - 最新版本：[Releases](https://github.com/rockyanyan/Rock34Video/releases/latest)
-- 直接下载：[Rock34Video-1.0.5.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.5/Rock34Video-1.0.5.apk)（约 8 MB）
+- 直接下载：[Rock34Video-1.0.7.apk](https://github.com/rockyanyan/Rock34Video/releases/download/v1.0.7/Rock34Video-1.0.7.apk)（约 9 MB）
 - 需要 Android 7.0（API 24）及以上；首次安装请允许「安装未知应用」。APK 使用 debug 证书签名，仅供侧载测试。
-- **推荐 v1.0.5**：修复搜索慢/网络错误——固定 IP 失效时自动回退系统 DNS、收敛多层重试、搜索失败显示具体原因并加「重试」按钮。包名仍是 `com.rule34.video`，属于原地更新，收藏、历史、下载记录都会保留，可直接覆盖安装 v1.0.4。
+- **推荐 v1.0.7**：全新的应用图标与内置品牌视觉——启动器图标、抽屉顶部头像、首页横幅、设置页「关于」卡片都换成了本项目自己的美术图，不再使用系统默认图形。此外还包含之前的修复：搜索容错（固定 IP 失效时回退系统 DNS、收敛重试、失败时显示具体原因并提供「重试」按钮）与返回键优化（HOME 页弹窗确认退出，其它页面直接回到 HOME）。包名仍是 `com.rule34.video`，属于原地更新，收藏、历史、下载记录都会保留，可直接覆盖安装 v1.0.6。
 
 ### 功能
 
@@ -189,6 +194,7 @@ UI 与功能结构参考了 [nsnans/Han1meViewer1](https://github.com/nsnans/Han
 | ⬇️ 下载 | 前台服务队列、HTTP Range 断点续传、暂停/恢复/取消、通知栏进度 |
 | ❤️ 收藏与历史 | 本地持久化，长按移除 |
 | ⚙️ 设置 | 站点域名、固定 IP、默认清晰度、仅 WiFi 下载、下载目录、**检查更新与 GitHub 链接** |
+| 🎨 品牌视觉 | 自定义启动器图标与圆形图标、抽屉顶部头像、首页横幅、关于卡片插图 |
 
 ### 界面预览
 
@@ -201,9 +207,10 @@ UI 与功能结构参考了 [nsnans/Han1meViewer1](https://github.com/nsnans/Han
 <p align="center"><i>首页 · 最新 · 视频详情 · 设置</i></p>
 
 <p align="center">
+  <img src="docs/screenshots/04_drawer.png" width="24%" alt="导航抽屉"/>
   <img src="docs/screenshots/06_downloads.png" width="24%" alt="下载"/>
 </p>
-<p align="center"><i>下载管理 — 已完成 / 进行中 / 已暂停</i></p>
+<p align="center"><i>导航抽屉 · 下载管理 — 已完成 / 进行中 / 已暂停</i></p>
 
 > 以上截图由 Robolectric（`ScreenshotTest`）真实渲染生成，运行的是真实的 Activity、网络请求与解析器；
 > 封面已做马赛克处理以保护隐私。
@@ -233,7 +240,7 @@ IP 会变化，若打不开请自行查询当前 A 记录并填入设置页（�
 - 图片：Coil 2.7.0（内存 + 256 MB 磁盘缓存）
 - 播放：AndroidX Media3 ExoPlayer 1.4.1
 - 下载：前台服务 + 协程 + Range 断点续传
-- 测试：JUnit4 + Robolectric 4.14.1（25 个用例，含真实联网测试）
+- 测试：JUnit4 + Robolectric 4.14.1（33 个用例，含真实联网测试）
 
 ### 构建
 

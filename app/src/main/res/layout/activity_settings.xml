@@ -188,11 +188,21 @@
                 android:orientation="vertical"
                 android:padding="12dp">
 
+                <ImageView
+                    android:id="@+id/iv_brand"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/app_name"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/brand_banner" />
+
                 <TextView
                     android:id="@+id/tv_version"
                     style="@style/TextAppearance.Rule34Video.Body"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
                     android:textColor="@color/text_primary" />
 
                 <TextView
